@@ -1,0 +1,96 @@
+# Project TODO
+
+- [x] Landing page with refined hero section, features overview, pricing tiers, and FAQ accordion
+- [x] Manus OAuth authentication with protected dashboard routes
+- [x] Dashboard layout with sidebar navigation for projects, usage stats, and account info
+- [x] Projects list page displaying user video generation projects with status indicators
+- [x] Video generator interface with prompt input, style and duration settings, and generation progress indicator
+- [x] AI-powered video script and storyboard generation using server-side LLM helper from user prompt
+- [x] Project detail page showing generated video metadata, script, storyboard, and downloadable asset references
+- [x] Database schema for video projects storing prompt, status, settings, script/storyboard, and output references
+- [x] tRPC procedures for creating, listing, and retrieving video generation projects
+- [x] File storage integration for saving generated video assets and thumbnails through storage references
+- [x] Vitest coverage for project tRPC procedures and core generation flow
+- [x] Final verification, checkpoint, and ZIP/package delivery notes
+
+- [x] Persist generated metadata JSON on video projects and render it on the project detail page
+- [x] Add Vitest coverage for the core generation fallback/storage-independent flow
+- [x] Save final checkpoint and include explicit delivery/setup notes
+- [x] Save a final project checkpoint for the completed implementation
+- [x] Prepare explicit delivery/setup notes covering app URL, Manus OAuth, database migration status, and run/build/test commands
+
+## Approval-Gated Rebuild
+
+- [x] Phase 1: Landing page only with Hero, Features, Pricing, and FAQ sections
+- [x] Phase 1: Manus OAuth authentication entry, signed-in state, and logout flow
+- [x] Phase 1: Remove or hide dashboard, project CRUD, and video generation logic from the delivered checkpoint
+- [x] Phase 1: Add or keep Vitest coverage for authentication behavior
+- [x] Phase 1: Run type check, tests, and production build
+- [x] Phase 1: Save checkpoint and stop for user approval before Phase 2
+- [x] Phase 2: Dashboard and project CRUD after user approval
+- [x] Phase 3: Video generator interface and mock AI functions after user approval
+- [x] Phase 3: Use deterministic mock AI functions for all AI features, returning fake OpenAI-style script/storyboard data, ElevenLabs-style voiceover data, and Pexels-style stock media references until real API keys are provided
+- [x] Stack update: Replace Drizzle/MySQL development persistence with Prisma using SQLite as the development provider
+- [x] Environment documentation: Add PostgreSQL production-switch guidance for DATABASE_URL and Prisma provider expectations; workspace-managed `.env` files cannot be edited directly, so this is documented in `PRISMA_ENVIRONMENT.md` and `prisma/schema.prisma` comments
+- [x] Delivery documentation: Provide a verification checklist with npm install, npx prisma generate, npx prisma migrate dev, npm run dev, and manual URLs to test
+- [x] MVP scope: Do not build an actual video rendering engine; focus on frontend UX, Prisma/SQLite database structure, and mocked generation process only
+- [x] Mock generation: Use deterministic fake generation outputs that match future AI/video API response structures without calling OpenAI, ElevenLabs, Pexels, or rendering services
+- [x] Investigate and resolve recurring Prisma runtime errors in the development server logs before final delivery
+- [x] Verify robust loading, empty, and error states for dashboard, projects, usage, account, and generator pages
+- [x] Re-check full generator and project CRUD integration across Prisma helpers, tRPC procedures, and dashboard pages, then validate success and failure paths
+- [x] Final validation: Add or confirm visible Generator page loading and error feedback beyond toast-only mutation handling
+- [x] Final validation: Add automated router-level CRUD coverage for create, list, update, delete using Prisma-backed video projects
+- [x] Final validation: Capture post-restart log evidence that Prisma runtime errors are historical and not recurring
+- [x] Final validation: Reproduce a successful post-restart mock project creation path and capture clean server/network log evidence showing no new Prisma errors during that validation window
+- [x] Deployment fix: Resolve production container failure where `@prisma/client` cannot find `.prisma/client/default` at runtime
+- [x] Deployment fix: Ensure Prisma Client generation runs during install/build so generated artifacts are present in the deployed container
+- [x] Deployment fix: Verify production build/runtime startup and save a new checkpoint for redeployment
+- [x] Branding update: Rename visible app branding from VideoGenAI to FUUGSUB AI
+- [x] Branding update: Verify tests/build/health after the app-name change and save a new checkpoint
+- [x] Content audit: Compare the attached pasted content against the current FUUGSUB AI app and identify missing relevant items
+- [x] Content update: Add relevant missing items from the attached content to the app UI or copy
+- [x] Content update: Verify tests/build/health after incorporating missing attached-content items and save a new checkpoint
+- [x] Frontend update: Add screenshot-inspired dark multi-column footer for FUUGSUB AI
+- [x] Frontend update: Add screenshot-inspired AI model/video showcase section without using attached images as assets
+- [x] Frontend update: Add screenshot-inspired masonry sample video gallery with category labels
+- [x] Frontend update: Verify tests/build/health after screenshot-inspired additions and save a new checkpoint
+- [x] Save a new checkpoint after the screenshot-inspired frontend update and verification
+- [x] Model gallery update: Replace gradient-only model gallery preview cards with deploy-safe image-based cards
+- [x] Model gallery update: Verify tests/build/health after adding image-based gallery preview and save a new checkpoint
+- [x] Dependency update: Audit requested packages for compatibility with the current Vite/Express/tRPC stack
+- [x] Dependency update: Install compatible requested packages and framework-supported Stripe setup where appropriate
+- [x] Dependency update: Verify type check, tests, build, and dev-server health after package changes, then save a new checkpoint
+- [x] Prisma schema update: Evaluate the user-provided User, Project, Scene, Subscription, credit, and enum model against the current FUUGSUB AI schema
+- [x] Prisma schema update: Apply compatible schema and code changes while preserving Manus OAuth, tRPC, and Prisma generation behavior
+- [x] Prisma schema update: Add or update Vitest coverage, run check/test/build, verify dev-server health, and save a checkpoint
+- [x] Authentication update: Evaluate the user-provided NextAuth Google, GitHub, Credentials, PrismaAdapter, and bcrypt configuration against the current Vite/Express/tRPC/Manus OAuth architecture
+- [x] Authentication update: Decide whether to preserve Manus OAuth only, add compatible email/password credentials, or document why NextAuth route handlers cannot be directly used in this non-Next.js app
+- [x] Authentication update: If compatible changes are approved, update schema/code/tests, run check/test/build, verify dev-server health, and save a checkpoint
+- [x] PostgreSQL migration: Move database configuration toward PostgreSQL using secure DATABASE_URL and DIRECT_URL environment variables rather than committed credentials
+- [x] PostgreSQL migration: Defer updating the Prisma datasource and PostgreSQL-only schema features because the provided template uses an unreachable localhost placeholder instead of a managed PostgreSQL URL
+- [x] PostgreSQL migration: Validate Prisma generation and migration strategy before applying database changes
+- [x] PostgreSQL migration follow-up: Document that migration is paused because managed PostgreSQL URLs did not validate, and preserve the current working stack until raw reachable URLs are supplied.
+- [x] PostgreSQL migration: Confirmed still blocked until valid raw managed PostgreSQL URLs are supplied; no datasource/provider change was made from placeholder localhost credentials.
+- [x] Prisma client update: Replace the custom createRequire-based Prisma client initialization with the standard global PrismaClient singleton pattern, then verify check/test/build/dev-server health and save a checkpoint.
+- [x] Script generation API update: Adapt the provided Next.js OpenAI route into a protected tRPC script-generation procedure for the current Vite/Express stack, preserving Manus OAuth and mock-safe fallback behavior, then verify tests/build/dev-server health and save a checkpoint.
+- [x] Email/password authentication: Add compatible signup and login flows alongside Manus OAuth, update Prisma/tRPC/frontend code as needed, add Vitest coverage, run check/test/build/dev-server health checks, and save a checkpoint.
+- [x] Voice generation API update: Adapt the provided Next.js ElevenLabs route into a protected tRPC voice-generation mutation for the current Vite/Express stack, preserving Manus OAuth, credentials auth, mock-safe fallback behavior, and storage-safe output handling, then verify tests/build/dev-server health and save a checkpoint.
+- [x] Visual search API update: Adapt the provided Next.js Pexels route into a protected tRPC visual-search mutation for the current Vite/Express stack, preserving Manus OAuth, credentials auth, mock-safe fallback behavior without requiring PEXELS_API_KEY, Generator UI wiring, Vitest coverage, full verification, dev-server health check, and a checkpoint.
+- [x] Projects API update: Adapt the provided Next.js project list/create route into protected tRPC/Prisma project procedures for the current Vite/Express stack, preserving Manus OAuth, credentials auth, user-scoped project listing with scenes/output metadata, credit exhaustion handling, atomic credit deduction on project creation, Vitest coverage, full verification, dev-server health check, and a checkpoint.
+- [x] Project detail API update: Adapt the provided Next.js project detail, update, and delete route into protected tRPC/Prisma project procedures for the current Vite/Express stack, preserving owner-scoped access checks, ordered scene metadata on detail responses, safe update/delete authorization, Vitest coverage, full verification, dev-server health check, and a checkpoint.
+- [x] Project generation pipeline API update: Adapt the attached Next.js project generation route into protected tRPC/Prisma project procedures for the current Vite/Express stack, preserving owner-scoped authorization, mock-safe script/voice/visual generation, scene creation with ordered metadata, status transitions to processing/completed/failed, Vitest coverage, full verification, dev-server health check, and a checkpoint.
+- [x] Frontend project hooks update: Adapt the provided React Query `/api/projects` hooks into tRPC-compatible frontend hooks for project listing, project creation, and video generation, preserving protected procedure usage, cache invalidation semantics, type safety, verification, dev-server health check, and a checkpoint.
+- [x] Environment template review: Evaluated the provided localhost PostgreSQL, NextAuth, OAuth, AI API, Stripe, and optional AWS environment template against the current FUUGSUB AI Vite/Express/tRPC/Prisma deployment model, avoided committing placeholder secrets, confirmed it does not unblock PostgreSQL migration, documented the result, verified project stability, and checkpointed the documentation change.
+- [x] PostgreSQL migration retry: Collected and validated an effective linked PostgreSQL datasource, updated Prisma to PostgreSQL, pushed the schema, and preserved placeholder-secret safeguards.
+- [x] PostgreSQL migration retry: Reset the invalid secret attempt, reopened secure entry, validated the effective linked Prisma Postgres datasource, and proceeded only after the usable endpoint was confirmed.
+- [x] Prisma Postgres setup: Used the attached Prisma database ID and temporary API-key workflow without exposing credentials, reviewed Prisma documentation, linked the managed database, migrated datasource/client configuration from SQLite to PostgreSQL, pushed the schema, and completed verification.
+- [x] PostgreSQL deployment hardening: Reopened managed PostgreSQL secret replacement, validated the effective linked PostgreSQL datasource guard, and documented that the current platform-injected managed URL remains stale while the verified local linked datasource is required in this environment.
+- [x] PostgreSQL UI consistency: Updated remaining user-facing SQLite copy in dashboard, generator, projects, usage, and marketing pages to describe PostgreSQL-backed persistence accurately.
+- [x] PostgreSQL final verification: Ran deploy-oriented verification after hardening and UI-copy updates, checked dev-server health, and prepared a checkpoint.
+- [x] PostgreSQL deployment hardening proof: Tested managed-secret-first datasource precedence, confirmed the platform-injected endpoint is still not usable for Prisma CRUD tests, restored the verified linked Prisma Postgres fallback, and documented the remaining deployment-secret limitation.
+- [x] PostgreSQL checkpoint completion: Prepared a new checkpoint after the completed PostgreSQL hardening, UI-copy updates, verification suite, and dev-server health check.
+- [x] Save a new checkpoint after the finalized PostgreSQL hardening revert, datasource-proof documentation update, verification suite, and dev-server health check.
+- [x] Setup command review: Reconcile the user's npm install, Prisma init/migrate/generate, and npm run dev instructions with the existing FUUGSUB AI Vite/Express/tRPC/Prisma PostgreSQL project; install only missing compatible dependencies, avoid reinitializing Prisma or overwriting schema, update documentation if needed, run verification, check dev-server health, and checkpoint any changes.
+- [x] Vercel deployment guidance: Reconcile the user's Vercel CLI deployment commands with the current Manus-hosted pnpm/Vite/Express/tRPC/Prisma PostgreSQL app, document compatibility risks and safe alternatives, avoid committing or exposing secrets, verify the documentation-only change, and checkpoint if files are updated.
+- [ ] Bug fix: Investigate and resolve the empty backend/dashboard state and `OAuth callback failed` error reported from the published app, preserving Manus OAuth and credentials auth behavior, adding or updating Vitest coverage where applicable, running verification and health checks, and saving a checkpoint.
+- [ ] Prisma Postgres deployment linkage follow-up: Use the provided database identifier `db_cmoxc8obs184f1df6y47ywgbh` safely to restore or validate the effective deployment datasource for the published OAuth callback, without echoing or committing API keys, then verify dashboard authentication and mark the OAuth/dashboard bug fixed.
